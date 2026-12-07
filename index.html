@@ -83,8 +83,9 @@
 
   .launch{display:inline-block;border:1px solid rgba(216,180,106,.4);background:rgba(216,180,106,.08);color:var(--gold2);
           padding:8px 16px;border-radius:999px;font-size:14px;margin-top:18px}
-  .offers{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
-  .offer{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px}
+  .offers{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:22px;align-items:stretch}
+  .offer{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:32px;display:flex;flex-direction:column}
+  .offer ul{flex:1}
   .offer.main{background:linear-gradient(180deg,#221d17,#17140f);border-color:rgba(216,180,106,.55);
               box-shadow:0 30px 80px rgba(0,0,0,.45)}
   .badge{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:var(--gold);color:#16120c;
@@ -120,6 +121,27 @@
   footer b{color:var(--soft);font-weight:600}
 
 
+  .ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .ba{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px 12px 22px}
+  .ba .film{position:relative;margin-bottom:18px}
+  .ba video{width:100%;aspect-ratio:9/16;border-radius:16px;background:#000;display:block}
+  .ba .eyebrow,.ba h3,.ba p{padding:0 8px}
+  .ba h3{font-size:24px;margin:8px 0 6px}
+  .ba p{color:var(--soft);font-size:15px;margin:0}
+  .avant{position:absolute;top:12px;left:12px;width:34%;padding:0;border:2px solid var(--gold);border-radius:12px;overflow:hidden;
+         background:#000;cursor:zoom-in;box-shadow:0 10px 30px rgba(0,0,0,.55);transform-origin:top left;transition:transform .25s;z-index:2}
+  .avant img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+  .avant span{position:absolute;left:6px;bottom:6px;background:rgba(12,11,10,.85);color:var(--gold2);font-size:11px;letter-spacing:.18em;
+              text-transform:uppercase;padding:3px 8px;border-radius:999px}
+  .avant.big{transform:scale(2.6);cursor:zoom-out}
+  .making{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+  .board{margin:0}.board img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+  .board figcaption{font-size:13px;color:var(--mute);margin-top:10px}
+  .mk{list-style:none;margin:0;padding:0;counter-reset:m}
+  .mk li{border-top:1px solid var(--line);padding:16px 0 16px 56px;position:relative}
+  .mk li:before{counter-increment:m;content:"0" counter(m);position:absolute;left:0;top:14px;font-family:var(--serif);font-size:28px;color:var(--gold)}
+  .mk b{display:block;font-size:17px;margin-bottom:4px}.mk span{color:var(--soft);font-size:15px}
+
   .about{display:grid;grid-template-columns:260px 1fr;gap:56px;align-items:center;max-width:960px}
   .portrait{width:260px;aspect-ratio:4/5;border-radius:26px;border:1px solid var(--line);
             background:linear-gradient(160deg,#2a241d,#13110e);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -137,6 +159,8 @@
     .hero .wrap{grid-template-columns:1fr;gap:60px}
     .work,.offers{grid-template-columns:1fr}
     .why{grid-template-columns:1fr}
+    .ba-grid{grid-template-columns:1fr 1fr}
+    .making{grid-template-columns:1fr}
     .about{grid-template-columns:1fr;gap:34px}
     .portrait{width:200px}
     .steps{grid-template-columns:1fr 1fr;gap:30px}
@@ -145,7 +169,7 @@
     .hero{padding:44px 0 70px}
     .piece{grid-template-columns:1fr}
     .piece video{max-width:320px;margin:0 auto}
-    .small-work{grid-template-columns:1fr 1fr}
+    .ba-grid{grid-template-columns:1fr}
     .small-work figure:last-child{grid-column:span 2;max-width:50%;justify-self:center}
     .steps{grid-template-columns:1fr}
     section{padding:72px 0}
@@ -163,7 +187,7 @@
     <nav>
       <a href="#realisations">Réalisations</a>
       <a href="#formules">Formules</a>
-      <a href="#methode">Méthode</a>
+      <a href="#coulisses">Coulisses</a>
       <a href="#qui">Qui suis-je</a>
       <a class="btn" href="#contact">Aperçu gratuit</a>
     </nav>
@@ -190,8 +214,8 @@
       </div>
     </div>
     <div class="phone">
-      <video src="media/reel.mp4" poster="media/reel.jpg" autoplay muted loop playsinline></video>
-      <div class="tag">Extraits · Pub Cinéma</div>
+      <video src="media/reel2.mp4" poster="media/reel2.jpg" autoplay muted loop playsinline></video>
+      <div class="tag">Extraits · 6 pubs cinéma</div>
     </div>
   </div>
 </div>
@@ -200,37 +224,91 @@
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Réalisations</div>
-      <h2 style="margin-top:14px">Le soin d'une grande marque, <span class="gold">en 15 secondes.</span></h2>
-      <p>Chaque pub est construite comme un film : des plans très courts, coupés sur le rythme de la musique,
-        une lumière travaillée et un son pensé plan par plan. Montez le son.</p>
+      <h2 style="margin-top:14px">D'une photo au téléphone <span class="gold">à une pub de grande marque.</span></h2>
+      <p>En haut de chaque film, la photo de départ : une simple photo prise au téléphone. Touchez-la pour l'agrandir,
+        puis lancez le film. Montez le son.</p>
     </div>
-    <div class="work">
-      <article class="piece">
-        <video src="media/pub-boulangerie.mp4" poster="media/pub-boulangerie.jpg" controls playsinline preload="none"></video>
-        <div class="meta">
-          <div class="eyebrow">Boulangerie · Pâtisserie</div>
-          <h3 style="margin-top:10px">La bûche. Faite main.</h3>
-          <p>Une pub de fêtes pour vendre les bûches sur commande.</p>
-          <ul><li>Ganache et sucre glace au ralenti</li><li>Lumière dorée, fond sombre</li><li>Bruitages : couteau, coulée, houx</li></ul>
+    <div class="ba-grid">
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-chocolatier.mp4" poster="media/pub-chocolatier.jpg" controls playsinline preload="none"></video>
+          <button class="avant" type="button" aria-label="Voir la photo de départ"><img src="media/avant-chocolatier.jpg" alt="Photo de départ, prise au téléphone" loading="lazy"><span>Avant</span></button>
         </div>
+        <div class="eyebrow">Chocolatier</div>
+        <h3>Le chocolat. Fait main.</h3>
+        <p>Pour vendre les ballotins des fêtes.</p>
       </article>
-      <article class="piece">
-        <video src="media/pub-coiffure.mp4" poster="media/pub-coiffure.jpg" controls playsinline preload="none"></video>
-        <div class="meta">
-          <div class="eyebrow">Salon de coiffure · Institut</div>
-          <h3 style="margin-top:10px">Le réveillon. Sublimé.</h3>
-          <p>Une pub de fêtes pour remplir les rendez-vous de fin d'année.</p>
-          <ul><li>Cheveux en contre-jour, au ralenti</li><li>Palette champagne et noir</li><li>Bruitages : ciseaux, brushing, barrette</li></ul>
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-restaurant.mp4" poster="media/pub-restaurant.jpg" controls playsinline preload="none"></video>
+          <button class="avant" type="button" aria-label="Voir la photo de départ"><img src="media/avant-restaurant.jpg" alt="Photo de départ, prise au téléphone" loading="lazy"><span>Avant</span></button>
         </div>
+        <div class="eyebrow">Restaurant · Bistrot</div>
+        <h3>Le Nouvel An. À notre table.</h3>
+        <p>Pour remplir le menu du 31 décembre.</p>
+      </article>
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-fleuriste.mp4" poster="media/pub-fleuriste.jpg" controls playsinline preload="none"></video>
+          <button class="avant" type="button" aria-label="Voir la photo de départ"><img src="media/avant-fleuriste.jpg" alt="Photo de départ, prise au téléphone" loading="lazy"><span>Avant</span></button>
+        </div>
+        <div class="eyebrow">Fleuriste</div>
+        <h3>Vos fêtes. En fleurs.</h3>
+        <p>Pour les bouquets et centres de table.</p>
+      </article>
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-voeux.mp4" poster="media/pub-voeux.jpg" controls playsinline preload="none"></video>
+          <button class="avant" type="button" aria-label="Voir la photo de départ"><img src="media/avant-voeux.jpg" alt="Photo de départ, prise au téléphone" loading="lazy"><span>Avant</span></button>
+        </div>
+        <div class="eyebrow">Vœux d'entreprise</div>
+        <h3>Belle et heureuse année 2027.</h3>
+        <p>Les vœux d'un cabinet, à partir d'une photo de sa plaque.</p>
+      </article>
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-boulangerie.mp4" poster="media/pub-boulangerie.jpg" controls playsinline preload="none"></video>
+          <button class="avant" type="button" aria-label="Voir la photo de départ"><img src="media/avant-boulangerie.jpg" alt="Photo de départ, prise au téléphone" loading="lazy"><span>Avant</span></button>
+        </div>
+        <div class="eyebrow">Boulangerie · Pâtisserie</div>
+        <h3>La bûche. Faite main.</h3>
+        <p>Pour vendre les bûches sur commande.</p>
+      </article>
+      <article class="ba">
+        <div class="film">
+          <video src="media/pub-coiffure.mp4" poster="media/pub-coiffure.jpg" controls playsinline preload="none"></video>
+          
+        </div>
+        <div class="eyebrow">Salon de coiffure</div>
+        <h3>Le réveillon. Sublimé.</h3>
+        <p>Pour remplir les rendez-vous des fêtes.</p>
       </article>
     </div>
+    <p class="note">Films de démonstration réalisés pour des commerces fictifs. Les vôtres sont faits à partir des photos de votre
+      commerce, avec vos produits, votre nom et vos dates.</p>
+  </div>
+</section>
 
-    <div class="small-work">
-      <figure><video src="media/demo1.mp4" poster="media/demo1.jpg" controls playsinline preload="none"></video><figcaption>Essentiel · Boulangerie</figcaption></figure>
-      <figure><video src="media/demo2.mp4" poster="media/demo2.jpg" controls playsinline preload="none"></video><figcaption>Essentiel · Fleuriste</figcaption></figure>
-      <figure><video src="media/demo3.mp4" poster="media/demo3.jpg" controls playsinline preload="none"></video><figcaption>Essentiel · Coiffure</figcaption></figure>
+<section id="coulisses">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Les coulisses</div>
+      <h2 style="margin-top:14px">15 secondes. <span class="gold">Un vrai film.</span></h2>
+      <p>Derrière chaque pub, le travail d'un petit film publicitaire : mise en scène, animation plan par plan,
+        montage au rythme, son et finitions.</p>
     </div>
-    <p class="note">Films de démonstration. Les vôtres sont réalisés à partir des photos de votre commerce, avec votre nom, votre offre et vos dates.</p>
+    <div class="making">
+      <figure class="board"><img src="media/planche-chocolatier.jpg" alt="Une image par seconde de la pub du chocolatier" loading="lazy">
+        <figcaption>La pub du chocolatier, une image par seconde.</figcaption></figure>
+      <ol class="mk">
+        <li><b>La lecture de vos photos</b><span>Le produit star, le geste à montrer, l'histoire à raconter en 15 secondes.</span></li>
+        <li><b>La mise en scène</b><span>Lumière de studio, décor, cadrage : chaque plan est recomposé à partir de vos photos. Vos produits restent les vôtres.</span></li>
+        <li><b>L'animation plan par plan</b><span>Coulées, gestes d'artisan, ralentis : 6 à 8 plans, contrôlés image par image.</span></li>
+        <li><b>Le montage au rythme</b><span>Chaque coupe tombe sur un temps de la musique.</span></li>
+        <li><b>Le son</b><span>Une musique créée pour votre film, 8 à 10 bruitages, une voix de fin à votre nom.</span></li>
+        <li><b>Les finitions</b><span>Étalonnage, textes, et tous les formats : Instagram, Facebook, WhatsApp, écran en boutique.</span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -290,7 +368,23 @@
         </ul>
         <a class="btn ghost" href="#contact">Demander mon aperçu</a>
       </div>
+      <div class="offer">
+        <div class="badge" style="background:#3a332b;color:var(--gold2)">Entreprises</div>
+        <h3>Vœux 2027</h3>
+        <div class="price">149&nbsp;€</div>
+        <div class="after">TVA non applicable · livrés en 72&nbsp;h</div>
+        <ul>
+          <li>Votre film de vœux de 15 secondes, avec votre nom et votre lieu</li>
+          <li>À partir d'une photo de votre entrée, de votre plaque ou de votre équipe</li>
+          <li>Musique, bruitages et voix de fin</li>
+          <li>Formats LinkedIn (carré), e-mail, Instagram et site</li>
+          <li>Une série de retouches comprise</li>
+        </ul>
+        <a class="btn ghost" href="#contact">Demander mon aperçu</a>
+      </div>
     </div>
+    <p class="note" style="font-size:15px;color:var(--soft);margin-top:26px">Nouveau en janvier : <b style="color:var(--text)">le suivi de votre fiche Google</b>
+      (photos, publications, réponse à chaque avis, horaires à jour), 49&nbsp;€ par mois, sans engagement.</p>
   </div>
 </section>
 
@@ -377,5 +471,12 @@
 
 <a class="wa-float" href="https://wa.me/33783646816?text=Bonjour%2C%20je%20voudrais%20un%20aper%C3%A7u%20gratuit%20pour%20mon%20commerce." aria-label="Écrire sur WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a>
 
+<script>
+document.querySelectorAll('.avant').forEach(b=>b.addEventListener('click',()=>{const on=!b.classList.contains('big');
+  document.querySelectorAll('.avant.big').forEach(x=>x.classList.remove('big')); if(on) b.classList.add('big');}));
+document.querySelectorAll('video[controls]').forEach(v=>v.addEventListener('play',()=>{
+  document.querySelectorAll('video[controls]').forEach(o=>{if(o!==v) o.pause();});
+  const a=v.parentElement.querySelector('.avant'); if(a) a.classList.remove('big');}));
+</script>
 </body>
 </html>
