@@ -298,5 +298,6 @@ tick(); setInterval(tick, 1000);
 document.getElementById("src").value = new URLSearchParams(location.search).get("s") || "";
 document.getElementById("achat").addEventListener("submit", () => document.querySelectorAll(".buy").forEach(b => b.setAttribute("aria-busy", "true")));
 </script>
+<script>/* compteur de visites : corpsexplique.com/stats */try{navigator.sendBeacon&&navigator.sendBeacon("https://maison-livres.corps-explique.workers.dev/v",new URLSearchParams({s:new URLSearchParams(location.search).get("s")||"",r:document.referrer}))}catch(e){}</script>
 </body>
 </html>
