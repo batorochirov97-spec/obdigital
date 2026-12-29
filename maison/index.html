@@ -7,7 +7,7 @@
 <title>Le grand livre malin de la maison · 300 astuces de grand-mère + 3 livres offerts</title>
 <meta name="description" content="Humidité, taches, odeurs, calcaire, maison froide : 300 astuces de grand-mère vérifiées, avec les doses, + 3 livres offerts. Livre numérique, 14,90 €, accès immédiat.">
 <meta property="og:title" content="Le grand livre malin de la maison">
-<meta property="og:description" content="300 astuces de grand-mère + 3 livres offerts. Les 4 livres : 14,90 €.">
+<meta property="og:description" content="300 astuces de grand-mère + 3 livres offerts. Prix de lancement 14,90 € prolongé jusqu'au 7 janvier.">
 <meta property="og:image" content="https://obdigital.fr/maison/media/pack.jpg">
 <meta property="og:url" content="https://obdigital.fr/maison/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3b2c'/><path d='M14 34 32 18l18 16v14H14z' fill='%23d1495b'/></svg>">
@@ -102,11 +102,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
 .ba{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:14px 0}.ba img{width:100%}.ba p{margin:0;padding:12px 16px;font-weight:600}.ba p span{color:var(--terra)}
 .guar{display:flex;gap:14px;align-items:center;background:var(--olive-l);border-radius:18px;padding:16px 18px;margin:18px 0}.guar .seal{flex:0 0 74px;height:74px;border-radius:50%;background:var(--olive);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1}
 .guar .seal b{font-family:var(--serif);font-size:30px}.guar .seal span{font-size:10px;letter-spacing:.1em}.guar p{margin:0;color:var(--soft)}.guar p b{color:var(--ink)}
+.over .launch{display:none!important}body:not(.over) .after{display:none!important}
 </style>
 </head>
 <body>
 
-<div class="top">LE GRAND LIVRE MALIN DE LA MAISON : <b>les 4 livres à 14,90 €</b> · accès immédiat</div>
+<div class="top launch">PRIX DE LANCEMENT PROLONGÉ : <b>les 4 livres à 14,90 €</b> jusqu'au 7 janvier · encore <b class="cdtxt"></b></div>
+<div class="top after">LE GRAND LIVRE MALIN DE LA MAISON : <b>les 4 livres à 14,90 €</b> · accès immédiat</div>
 
 <div class="wrap hero">
  <div class="kick">Ce que nos grands-mères savaient</div>
@@ -125,6 +127,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
   <div class="big">14<sup>,90 €</sup></div>
   <div class="side"><b>les 4 livres</b><br>Le grand livre malin de la maison<br><b>+ 3 livres offerts</b></div>
  </div>
+ <div class="launch-box launch"><div class="k">LE PRIX DE LANCEMENT SE TERMINE DANS</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>jours</span></div><div><b class="cd-h">0</b><span>heures</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>s</span></div></div>
+  <p>Prolongé jusqu'au <b>7 janvier à minuit</b> : les 4 livres pour 14,90 €.</p></div>
  <a class="btn" href="#offre">Je veux les 4 livres →</a>
  <div class="reassure"><span>Accès immédiat</span><span>Paiement unique</span><br><span>Satisfait ou remboursé 30 jours</span></div>
 </div>
@@ -213,6 +218,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
 <section id="offre" class="alt"><div class="wrap">
  <div class="kick">Votre commande</div>
  <h2>Les 4 livres, <em>pour 14,90 €.</em></h2>
+ <div class="launch-box launch"><div class="k">PRIX DE LANCEMENT PROLONGÉ JUSQU'AU 7 JANVIER À MINUIT</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>jours</span></div><div><b class="cd-h">0</b><span>heures</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>s</span></div></div></div>
  <form id="achat" method="post" action="https://maison-livres.corps-explique.workers.dev/acheter">
   <input type="hidden" name="s" id="src">
   <div class="item main"><img src="media/cover-principal.jpg" alt=""><div><span class="tag">LE LIVRE</span><h3>Le grand livre malin de la maison</h3>
@@ -270,6 +277,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
 const track = document.getElementById("track"), dots = document.querySelectorAll("#dots i");
 track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); });
 setInterval(() => { const n = dots.length, i = (Math.round(track.scrollLeft / track.clientWidth) + 1) % n; track.scrollTo({ left: i * track.clientWidth, behavior: "smooth" }); }, 4000);
+// The launch price's countdown, extended to 7 January by the owner (29 Dec). The payment server doesn't change its price
+// by itself: at zero the countdown leaves the page, and the owner decides the next price before then.
+const END = Date.parse("2027-01-08T00:00:00+01:00"), two = n => String(n).padStart(2, "0");
+function tick() {
+  const left = END - Date.now();
+  if (left <= 0) { document.body.classList.add("over"); return; }
+  const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+  const put = (c, v) => document.querySelectorAll(c).forEach(e => e.textContent = v);
+  put(".cd-d", d); put(".cd-h", two(h)); put(".cd-m", two(m)); put(".cd-s", two(s)); put(".cdtxt", d + " j " + two(h) + " h " + two(m) + " min");
+}
+tick(); setInterval(tick, 1000);
 document.getElementById("src").value = new URLSearchParams(location.search).get("s") || "";
 document.getElementById("achat").addEventListener("submit", () => document.querySelectorAll(".buy").forEach(b => b.setAttribute("aria-busy", "true")));
 </script>
