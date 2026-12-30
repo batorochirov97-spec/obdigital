@@ -27,11 +27,21 @@ details{border-bottom:1px solid #E2D4B8;padding:16px 0}summary{cursor:pointer;fo
 footer{font-size:15px;padding:30px 0 40px;color:#59616C}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E2D4B8;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:12px;z-index:9}.bar b{font-size:21px;color:var(--blue)}.bar span{display:block;font-size:14px;line-height:1.2}.bar .btn{padding:14px 18px;font-size:17px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cd{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}.cd div{background:var(--coral);color:#fff;border-radius:12px;min-width:62px;padding:8px 6px;text-align:center}
+.cd b{display:block;font-family:"Young Serif",Georgia,serif;font-size:28px;line-height:1}.cd span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.launch-box{background:#fff;border:2px solid var(--coral);border-radius:18px;padding:16px 18px;margin:18px 0;text-align:center}
+.launch-box .k{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--coral)}.launch-box p{margin:6px 0;color:var(--ink);font-size:15.5px}.launch-box p b{color:var(--ink)}
+.over .launch{display:none!important}body:not(.over) .after{display:none!important}
+.top{background:var(--coral);color:#fff;text-align:center;font-size:15px;line-height:1.35;padding:8px 12px}.launch-box .cd b{color:#fff}.hero .launch-box p{color:var(--ink);font-size:15.5px;margin:6px 0;max-width:none}
 </style></head><body>
 
+<div class="top launch">LAUNCH PRICE: <b>4 books for $14.90</b> · ends in <b class="cdtxt"></b></div>
 <header class="hero"><div class="w"><img src="media/hero.jpg" width="1000" height="1300" alt="Obaa, an Okinawan grandmother, holding a bowl of noodle soup in her kitchen">
 <div class="t"><h1>You saw the video. Here is the whole recipe, and 74 more.</h1>
 <p>Grandma’s Okinawa Kitchen: 75 simple Japanese recipes in big letters, made with food from your supermarket. Three more books come with it, free.</p>
+<div class="launch-box launch"><div class="k">THE LAUNCH PRICE ENDS IN</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>days</span></div><div><b class="cd-h">0</b><span>hours</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>sec</span></div></div>
+  <p>Until <b>January 9, midnight Paris time</b> (6 pm in New York): all 4 books for $14.90.</p></div>
 <a class="btn" href="#order">Get the 4 books for $14.90</a><small>Instant PDF. One payment. 30-day refund.</small></div></div></header>
 
 <section><div class="w"><h2>What you could cook this week</h2></div><div class="strip" tabindex="0" aria-label="Dishes from the book">
@@ -63,6 +73,9 @@ footer{font-size:15px;padding:30px 0 40px;color:#59616C}
 
 <section class="order" id="order"><div class="w two"><img src="media/pack.jpg" width="1200" height="1000" loading="lazy" alt="The four books: Grandma’s Okinawa Kitchen and the three free books"><div><h2>All 4 books</h2><div class="price">$14.90</div>
 <ul><li>Grandma’s Okinawa Kitchen, 75 recipes, <!--P-->167 pages</li><li>Free: Sweets Without White Sugar, 25 recipes</li><li>Free: Soups and Noodles, 25 recipes</li><li>Free: 4 Weeks of Okinawa Meals</li></ul>
+<div class="launch-box launch"><div class="k">THE LAUNCH PRICE ENDS IN</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>days</span></div><div><b class="cd-h">0</b><span>hours</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>sec</span></div></div>
+  <p>Until <b>January 9, midnight Paris time</b> (6 pm in New York): all 4 books for $14.90.</p></div>
 <form id="buy" method="post" action="https://okinawa-books.corps-explique.workers.dev/buy"><input type="hidden" name="s" id="src"><button class="btn" type="submit">Get my 4 books</button></form>
 <p class="s">These are PDF files. Nothing is shipped. You pay once, on Stripe’s secure page, and the books open right after. The link also comes by email. Not happy? Write within 30 days and you get your money back.</p></div></div></section>
 
@@ -85,4 +98,19 @@ document.getElementById("src").value=new URLSearchParams(location.search).get("s
 document.getElementById("buy").addEventListener("submit",e=>e.target.querySelector("button").setAttribute("aria-busy","true"));
 addEventListener("pageshow",()=>document.querySelector("#buy button").removeAttribute("aria-busy"));
 /* visit counter: corpsexplique.com/stats */try{navigator.sendBeacon&&navigator.sendBeacon("https://okinawa-books.corps-explique.workers.dev/v",new URLSearchParams({s:new URLSearchParams(location.search).get("s")||"",r:document.referrer}))}catch(e){}
-</script></body></html>
+</script><script>
+// The launch price's countdown, one fixed end for everybody: 9 January 2027 at midnight, Paris (owner, 30 Dec). The payment
+// server doesn't change its price by itself: at zero the countdown leaves the page, the owner decides the next price before.
+(() => {
+  const END = Date.parse("2027-01-10T00:00:00+01:00"), two = n => String(n).padStart(2, "0");
+  const put = (c, v) => document.querySelectorAll(c).forEach(e => e.textContent = v);
+  function tick() {
+    const left = END - Date.now();
+    if (left <= 0) { document.body.classList.add("over"); return; }
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    put(".cd-d", d); put(".cd-h", two(h)); put(".cd-m", two(m)); put(".cd-s", two(s)); put(".cdtxt", d + "d " + two(h) + "h " + two(m) + "m");
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
+</body></html>

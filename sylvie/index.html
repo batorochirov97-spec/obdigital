@@ -78,11 +78,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
 .sticky .row{max-width:720px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:12px}
 .sticky .t{flex:1;line-height:1.2}.sticky .t b{font-family:var(--serif);font-size:24px;color:var(--terra)}.sticky .t span{display:block;font-size:12px;color:var(--soft)}
 .sticky .btn{width:auto;padding:14px 20px;font-size:16px;border-radius:12px;box-shadow:none}
+.cd{display:flex;gap:8px;justify-content:center;margin:12px 0 4px}.cd div{background:var(--olive);color:#fff;border-radius:12px;min-width:62px;padding:8px 6px;text-align:center}
+.cd b{display:block;font-family:var(--serif);font-size:28px;line-height:1}.cd span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.launch-box{background:#fff;border:2px solid var(--terra);border-radius:18px;padding:16px 18px;margin:18px 0;text-align:center}
+.launch-box .k{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--terra)}.launch-box p{margin:6px 0;color:var(--soft);font-size:15.5px}.launch-box p b{color:var(--ink)}
+.over .launch{display:none!important}body:not(.over) .after{display:none!important}
 </style>
 </head>
 <body>
 
-<div class="top">LES 100 DOUCEURS DE SYLVIE : <b>14,90 €</b> · accès immédiat</div>
+<div class="top launch">PRIX DE LANCEMENT : <b>14,90 €</b> jusqu'au 9 janvier · encore <b class="cdtxt"></b></div>
+<div class="top after">LES 100 DOUCEURS DE SYLVIE : <b>14,90 €</b> · accès immédiat</div>
 
 <div class="wrap hero">
  <div class="kick">Le livre de Sylvie</div>
@@ -101,6 +107,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
   <div class="big">14<sup>,90 €</sup></div>
   <div class="side"><b>le livre des 100 recettes</b><br>+ 4 semaines de menus, listes de courses<br>et guide des remplacements</div>
  </div>
+ <div class="launch-box launch"><div class="k">LE PRIX DE LANCEMENT SE TERMINE DANS</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>jours</span></div><div><b class="cd-h">0</b><span>heures</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>s</span></div></div>
+  <p>Jusqu'au <b>9 janvier à minuit</b> : le livre des 100 recettes à 14,90 €.</p></div>
  <a class="btn" href="#offre">Je veux le livre →</a>
  <div class="reassure"><span>Accès immédiat</span><span>Paiement unique</span><br><span>Satisfaite ou remboursée 30 jours</span></div>
 </div>
@@ -166,6 +175,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 40px;color:var(--mute);fo
 <section id="offre"><div class="wrap">
  <div class="kick">Ta commande</div>
  <h2>Le livre, <em>et si tu veux, les petits livres en plus.</em></h2>
+ <div class="launch-box launch"><div class="k">LE PRIX DE LANCEMENT SE TERMINE DANS</div>
+  <div class="cd"><div><b class="cd-d">0</b><span>jours</span></div><div><b class="cd-h">0</b><span>heures</span></div><div><b class="cd-m">0</b><span>min</span></div><div><b class="cd-s">0</b><span>s</span></div></div>
+  <p>Jusqu'au <b>9 janvier à minuit</b> : le livre des 100 recettes à 14,90 €.</p></div>
  <form id="achat" method="post" action="https://sylvie-livres.corps-explique.workers.dev/acheter">
   <input type="hidden" name="s" id="src">
   <div class="item main"><img src="media/cover-principal.jpg" alt=""><div><span class="tag">LE LIVRE</span><h3>Les 100 douceurs de Sylvie</h3>
@@ -241,5 +253,20 @@ document.getElementById("src").value = new URLSearchParams(location.search).get(
 document.getElementById("achat").addEventListener("submit", () => document.querySelectorAll(".buy").forEach(b => b.setAttribute("aria-busy", "true")));
 </script>
 <script>/* compteur de visites : corpsexplique.com/stats */try{navigator.sendBeacon&&navigator.sendBeacon("https://sylvie-livres.corps-explique.workers.dev/v",new URLSearchParams({s:new URLSearchParams(location.search).get("s")||"",r:document.referrer}))}catch(e){}</script>
+<script>
+// The launch price's countdown, one fixed end for everybody: 9 January 2027 at midnight, Paris (owner, 30 Dec). The payment
+// server doesn't change its price by itself: at zero the countdown leaves the page, the owner decides the next price before.
+(() => {
+  const END = Date.parse("2027-01-10T00:00:00+01:00"), two = n => String(n).padStart(2, "0");
+  const put = (c, v) => document.querySelectorAll(c).forEach(e => e.textContent = v);
+  function tick() {
+    const left = END - Date.now();
+    if (left <= 0) { document.body.classList.add("over"); return; }
+    const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60, s = Math.floor(left / 1e3) % 60;
+    put(".cd-d", d); put(".cd-h", two(h)); put(".cd-m", two(m)); put(".cd-s", two(s)); put(".cdtxt", d + " j " + two(h) + " h " + two(m) + " min");
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 </body>
 </html>
